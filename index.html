@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIAJA SUR | Transporte Terrestre Interprovincial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVIGATION SYSTEM -->
+    <header class="site-header" role="banner">
+        <!-- Franja de Título Principal a Ancho Completo en Todas las Pantallas -->
+        <div class="brand-banner-full">
+            <div class="container brand-banner-inner">
+                <a href="#inicio" class="brand-logo" aria-label="Inicio Viaja Sur">
+                    <span class="logo-mark">VS</span>
+                    <div class="logo-text">
+                        <span class="brand-name">VIAJA SUR</span>
+                        <span class="brand-tagline">Transporte Terrestre Interprovincial • Rutas del Sur</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="container header-inner">
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú de navegación">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Primary Navigation (Labelling System) -->
+            <nav class="primary-nav" id="primaryNav" aria-label="Navegación Principal">
+                <ul class="nav-list">
+                    <li><a href="#panel-principal" class="nav-link" data-open-tab="tab-destino">Elegir Destino</a></li>
+                    <li><a href="#panel-principal" class="nav-link" data-open-tab="tab-equipaje">Registrar Equipaje</a></li>
+                    <li><a href="#panel-principal" class="nav-link" data-open-tab="tab-universitarios">Universitarios</a></li>
+                    <li><a href="#info-embarque" class="nav-link">Información de Embarque</a></li>
+                </ul>
+                <div class="nav-utility">
+                    <a href="#estado-embarque" class="btn-outline-sm">Estado de Salidas</a>
+                    <a href="#panel-principal" class="btn-accent-sm" data-open-tab="tab-universitarios">Carnet Universitario</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO + SISTEMA DE 3 PESTAÑAS INTERACTIVAS -->
+        <section class="hero-section" id="panel-principal">
+            <div class="container">
+                <div class="hero-intro text-center">
+                    <span class="badge-cream">Conectando el Sur con Seguridad y Puntualidad</span>
+                    <h1>VIAJA SUR: Todo tu viaje en un solo lugar</h1>
+                    <p class="hero-subtitle">
+                        Selecciona una pestaña para buscar tu próximo destino, registrar tu equipaje por peso o validar tu carnet universitario al instante.
+                    </p>
+                </div>
+
+                <!-- CONTENEDOR DE 3 PESTAÑAS -->
+                <div class="tabs-container">
+                    <!-- Barra de Pestañas (Navigation & Labelling System) -->
+                    <div class="tabs-nav" role="tablist" aria-label="Opciones principales de Viaja Sur">
+                        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-destino" id="btn-tab-destino">
+                            <span class="tab-icon">🚌</span>
+                            <span class="tab-title">Elegir Destino</span>
+                        </button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-equipaje" id="btn-tab-equipaje">
+                            <span class="tab-icon">📦</span>
+                            <span class="tab-title">Registrar Equipaje</span>
+                        </button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-universitarios" id="btn-tab-universitarios">
+                            <span class="tab-icon">🎓</span>
+                            <span class="tab-title">Universitarios</span>
+                        </button>
+                    </div>
+
+                    <!-- PESTAÑA 1: ELEGIR DESTINO (Searching System) -->
+                    <div class="tab-panel active" id="tab-destino" role="tabpanel" aria-labelledby="btn-tab-destino">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Elegir Destino y Horarios</h2>
+                                <p>Busca rutas interprovinciales, compara horarios y consulta tarifas según tu perfil de pasajero.</p>
+                            </div>
+                            <span class="search-tag">Buscador de Rutas</span>
+                        </div>
+
+                        <form id="routeSearchForm" class="styled-form">
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label for="originSelect">Terminal de Origen</label>
+                                    <select id="originSelect" required>
+                                        <option value="Lima">Lima (Terminal Plaza Norte / Atocongo)</option>
+                                        <option value="Arequipa">Arequipa (Terrapuerto)</option>
+                                        <option value="Cusco">Cusco (Terminal Terrestre)</option>
+                                        <option value="Ica">Ica (Terminal Sur)</option>
+                                        <option value="Tacna">Tacna (Terminal Manuel A. Odría)</option>
+                                        <option value="Puno">Puno (Terminal Zonal)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="destinationSelect">Terminal de Destino</label>
+                                    <select id="destinationSelect" required>
+                                        <option value="Arequipa" selected>Arequipa (Terrapuerto)</option>
+                                        <option value="Cusco">Cusco (Terminal Terrestre)</option>
+                                        <option value="Ica">Ica (Terminal Sur)</option>
+                                        <option value="Tacna">Tacna (Terminal Manuel A. Odría)</option>
+                                        <option value="Puno">Puno (Terminal Zonal)</option>
+                                        <option value="Lima">Lima (Terminal Atocongo)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="travelDate">Fecha de Viaje</label>
+                                    <input type="date" id="travelDate" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="passengerProfile">Perfil del Pasajero</label>
+                                    <select id="passengerProfile">
+                                        <option value="general">Público General / Profesional</option>
+                                        <option value="universitario">Universitario (50% Dcto. con Carnet)</option>
+                                        <option value="comerciante">Comerciante (Incluye 20 kg en bodega)</option>
+                                        <option value="preferencial">Madre con niño / Tercera Edad</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="keywordFilter">Filtrar por tipo de servicio (Opcional)</label>
+                                    <input type="text" id="keywordFilter" placeholder="Ej. Bus Cama, Nocturno, Directo, Wi-Fi...">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-black-full">Buscar Horarios y Tarifas</button>
+                        </form>
+
+                        <div id="searchResults" class="search-results" aria-live="polite"></div>
+                    </div>
+
+                    <!-- PESTAÑA 2: REGISTRAR EQUIPAJE (Comerciantes y Carga por Peso) -->
+                    <div class="tab-panel" id="tab-equipaje" role="tabpanel" aria-labelledby="btn-tab-equipaje" hidden>
+                        <div class="panel-header">
+                            <div>
+                                <h2>Información y Registro de Equipaje por Peso</h2>
+                                <p>Franquicia gratuita de hasta 20 kg en bodega. Calcula el excedente y pre-registra tus bultos.</p>
+                            </div>
+                            <span class="search-tag">Carga y Bodega</span>
+                        </div>
+
+                        <div class="two-col-panel">
+                            <form id="luggageForm" class="styled-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="merchantName">Nombre del Pasajero / Comerciante</label>
+                                        <input type="text" id="merchantName" placeholder="Ej. Carlos Mendoza" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ticketOrDni">DNI o Código de Boleto</label>
+                                        <input type="text" id="ticketOrDni" placeholder="Ej. 41258963 o VS-9021" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="luggageWeight">Peso Total Estimado (kg)</label>
+                                        <input type="number" id="luggageWeight" min="1" max="150" value="35" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="packageCount">Cantidad de Bultos / Cajas</label>
+                                        <input type="number" id="packageCount" min="1" max="15" value="2" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cargoType">Tipo de Contenido</label>
+                                    <select id="cargoType" required>
+                                        <option value="textil">Ropa, calzado o textiles</option>
+                                        <option value="abarrotes">Abarrotes secos / Productos envasados</option>
+                                        <option value="electronica">Repuestos, ferretería o electrónica</option>
+                                        <option value="agricola">Productos agrícolas / Perecibles embalados</option>
+                                        <option value="personal">Equipaje personal voluminoso</option>
+                                    </select>
+                                </div>
+
+                                <div class="calculator-summary">
+                                    <div class="calc-row">
+                                        <span>Franquicia gratuita incluida:</span>
+                                        <strong>20 kg (S/ 0.00)</strong>
+                                    </div>
+                                    <div class="calc-row">
+                                        <span>Peso excedente a facturar:</span>
+                                        <strong id="excessWeightText">15 kg</strong>
+                                    </div>
+                                    <div class="calc-row total-row">
+                                        <span>Costo estimado por equipaje:</span>
+                                        <strong id="estimatedCostText">S/ 27.00</strong>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-black-full">Registrar Equipaje y Generar Ticket</button>
+                                <div id="luggageFeedback" class="feedback-box" role="status" aria-live="polite"></div>
+                            </form>
+
+                            <div class="panel-side-info">
+                                <div class="info-box-cream">
+                                    <h4>Tarifario por Peso en Bodega</h4>
+                                    <ul class="tariff-mini-list">
+                                        <li><strong>Hasta 8 kg (Mano):</strong> Gratis en cabina.</li>
+                                        <li><strong>Hasta 20 kg (Bodega):</strong> Incluido con tu pasaje.</li>
+                                        <li><strong>21 kg a 50 kg:</strong> S/ 1.80 por kg adicional.</li>
+                                        <li><strong>51 kg a 150 kg (Carga):</strong> S/ 1.50 por kg adicional.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="info-box-white">
+                                    <h4>Bultos Pre-registrados</h4>
+                                    <div id="registeredLuggageList" class="luggage-list">
+                                        <p class="empty-state">Aún no has registrado bultos en esta sesión.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PESTAÑA 3: UNIVERSITARIOS (ÚNICAMENTE ADJUNTAR FOTO O TOMAR FOTO) -->
+                    <div class="tab-panel" id="tab-universitarios" role="tabpanel" aria-labelledby="btn-tab-universitarios" hidden>
+                        <div class="panel-header">
+                            <div>
+                                <h2>Registro de Carnet Universitario</h2>
+                                <p>Evita filas en boletería. Sube o toma una foto clara de tu carnet universitario vigente para validar tu tarifa preferencial.</p>
+                            </div>
+                            <span class="search-tag">50% Descuento</span>
+                        </div>
+
+                        <form id="studentPhotoForm" class="student-photo-only-box">
+                            <div class="photo-actions-grid">
+                                <!-- Opción 1: Adjuntar foto desde galería o archivos -->
+                                <label for="attachCarnetInput" class="photo-option-card">
+                                    <span class="photo-option-icon">🖼️</span>
+                                    <strong>Adjuntar Foto</strong>
+                                    <span>Selecciona una imagen de tu galería o archivo (JPG, PNG)</span>
+                                    <input type="file" id="attachCarnetInput" accept="image/*" class="hidden-file-input">
+                                </label>
+
+                                <!-- Opción 2: Tomar foto directamente con la cámara -->
+                                <label for="takeCarnetPhotoInput" class="photo-option-card photo-option-accent">
+                                    <span class="photo-option-icon">📷</span>
+                                    <strong>Tomar Foto</strong>
+                                    <span>Abre la cámara de tu dispositivo para capturar tu carnet</span>
+                                    <input type="file" id="takeCarnetPhotoInput" accept="image/*" capture="environment" class="hidden-file-input">
+                                </label>
+                            </div>
+
+                            <!-- Vista previa de la foto adjuntada o tomada -->
+                            <div id="carnetPreviewWrapper" class="carnet-preview-wrapper" hidden>
+                                <p class="preview-label" id="carnetFileName">Imagen seleccionada:</p>
+                                <img id="carnetPreviewImg" src="" alt="Vista previa del carnet universitario">
+                            </div>
+
+                            <button type="submit" class="btn-black-full">Enviar Foto del Carnet</button>
+                            <div id="studentFeedback" class="feedback-box" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PÚBLICO GENERAL: INFORMACIÓN Y MONITOR DE EMBARQUE -->
+        <section class="section-cream" id="info-embarque">
+            <div class="container">
+                <div class="section-header">
+                    <span class="label-pill">Atención Integral • Público General</span>
+                    <h2>Información de Embarque y Atención Preferencial</h2>
+                    <p>Todo lo que necesitas saber antes de abordar: atención prioritaria para madres y adultos mayores, conectividad para profesionales y estado de puertas en tiempo real.</p>
+                </div>
+
+                <!-- Tarjetas Segmentadas para Público General -->
+                <div class="cards-grid-3">
+                    <article class="card-white">
+                        <div class="icon-badge">🤰</div>
+                        <h3>Madres Gestantes y con Niños</h3>
+                        <p>Embarque prioritario en el primer turno sin hacer fila. Asientos reservados en el primer nivel cerca a los accesos y traslado gratuito de coches plegables en bodega.</p>
+                        <ul class="simple-list">
+                            <li>Menores de 5 años viajan gratis compartiendo asiento.</li>
+                            <li>Permiso notarial requerido si el menor viaja sin ambos padres.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card-white">
+                        <div class="icon-badge">🧓</div>
+                        <h3>Personas de Tercera Edad</h3>
+                        <p>Acompañamiento personalizado desde el counter hasta su asiento en el primer piso del bus (sin subir escaleras) y asistencia con su equipaje de mano.</p>
+                        <ul class="simple-list">
+                            <li>Atención preferencial en ventanilla y sala de espera.</li>
+                            <li>Asientos reclinables de 160° en nivel inferior.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card-white">
+                        <div class="icon-badge">💼</div>
+                        <h3>Profesionales y Ejecutivos</h3>
+                        <p>Puntualidad estricta de salida y llegada. Unidades equipadas con Wi-Fi satelital a bordo, tomacorrientes individuales de 220V y puertos USB-C.</p>
+                        <ul class="simple-list">
+                            <li>Emisión automática de factura electrónica.</li>
+                            <li>Check-in rápido hasta 20 minutos antes de partir.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Panel Interactivo de Información y Estado de Embarque -->
+                <div class="boarding-panel card-white" id="estado-embarque">
+                    <div class="boarding-header">
+                        <div>
+                            <h3>Monitor de Embarque y Puertas de Salida</h3>
+                            <p class="small-muted">Busca por destino o código de ruta para verificar tu puerta de embarque.</p>
+                        </div>
+                        <div class="boarding-search">
+                            <label for="boardingSearchInput" class="sr-only">Buscar ruta de embarque</label>
+                            <input type="search" id="boardingSearchInput" placeholder="Buscar destino o código (Ej. VS-102, Cusco)...">
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="boarding-table" aria-label="Estado de embarque de salidas">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Ruta</th>
+                                    <th>Hora Salida</th>
+                                    <th>Presentación en Terminal</th>
+                                    <th>Puerta / Andén</th>
+                                    <th>Estado Actual</th>
+                                </tr>
+                            </thead>
+                            <tbody id="boardingTableBody">
+                                <!-- Poblado dinámicamente desde javascript.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="boarding-steps">
+                        <div class="step-box">
+                            <span class="step-num">1</span>
+                            <div>
+                                <strong>45 min antes</strong>
+                                <p>Entrega de equipaje en counter y pesaje de bultos.</p>
+                            </div>
+                        </div>
+                        <div class="step-box">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>30 min antes</strong>
+                                <p>Embarque preferencial (Adulto mayor, gestantes y niños).</p>
+                            </div>
+                        </div>
+                        <div class="step-box">
+                            <span class="step-num">3</span>
+                            <div>
+                                <strong>20 min antes</strong>
+                                <p>Embarque general con DNI físico y boleto digital o impreso.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <span class="logo-mark logo-cream">VS</span>
+                    <div class="logo-text">
+                        <span class="brand-name text-white">VIAJA SUR</span>
+                        <span class="brand-tagline text-cream">Transporte Interprovincial</span>
+                    </div>
+                </div>
+                <p>Conectando personas, familias, estudiantes y comercio en todo el sur del país con estándares superiores de puntualidad y seguridad.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Servicios al Pasajero</h4>
+                <ul>
+                    <li><a href="#panel-principal" data-open-tab="tab-destino">Elegir Destino</a></li>
+                    <li><a href="#panel-principal" data-open-tab="tab-equipaje">Registrar Equipaje</a></li>
+                    <li><a href="#panel-principal" data-open-tab="tab-universitarios">Carnet Universitario</a></li>
+                    <li><a href="#info-embarque">Información de Embarque</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Terminales Principales</h4>
+                <ul>
+                    <li>Lima: Av. Javier Prado / Atocongo</li>
+                    <li>Arequipa: Terrapuerto Internacional</li>
+                    <li>Cusco: Terminal Terrestre Av. Velasco Astete</li>
+                    <li>Ica, Puno y Tacna</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Atención al Cliente</h4>
+                <ul>
+                    <li>Central Telefónica: (01) 640-8800</li>
+                    <li>WhatsApp Embarques: +51 987 654 321</li>
+                    <li>Atención 24/7 en terminales</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 VIAJA SUR S.A.C. Todos los derechos reservados. Transporte terrestre autorizado.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
